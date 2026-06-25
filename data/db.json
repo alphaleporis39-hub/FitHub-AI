@@ -1,0 +1,116 @@
+{
+  "users": [
+    {
+      "id": "36e607ce-a329-423d-9c07-4dfcf2b36d01",
+      "username": "mohit chaudhary",
+      "email": "alphaleporis39@gmail.com",
+      "password": "$2a$10$FDoxNM32d4tBaGVpcfWIxeFyfpsPJjHaWCnntVIV1UjuJ.eVN28wC",
+      "createdAt": "2026-06-23T18:11:28.877Z",
+      "profile": {
+        "age": "",
+        "height": "",
+        "weight": "",
+        "goal": "loss",
+        "gender": "male"
+      },
+      "fitnessData": {
+        "streak": 2,
+        "bestStreak": 2,
+        "lastActive": "Thu Jun 25 2026",
+        "caloriesTarget": 2000,
+        "proteinTarget": 150,
+        "waterTarget": 8,
+        "waterToday": 0,
+        "waterDate": null,
+        "goals": [],
+        "notes": [],
+        "progress": [],
+        "achievements": []
+      }
+    },
+    {
+      "id": "9c530af7-0cd5-46c0-82ae-2921671a680d",
+      "username": "akanksha",
+      "email": "akanksha160709@gmail.com",
+      "password": "$2a$10$FPwUqP.3ND1ju/g0nUGTl.do.rjFk3HpNigLaZPMKtw530IrIAGIi",
+      "createdAt": "2026-06-24T16:30:53.639Z",
+      "profile": {
+        "age": "",
+        "height": "",
+        "weight": "",
+        "goal": "loss",
+        "gender": "male"
+      },
+      "fitnessData": {
+        "streak": 0,
+        "bestStreak": 0,
+        "lastActive": null,
+        "caloriesTarget": 2000,
+        "proteinTarget": 150,
+        "waterTarget": 8,
+        "waterToday": 0,
+        "waterDate": null,
+        "goals": [],
+        "notes": [],
+        "progress": [],
+        "achievements": []
+      }
+    },
+    {
+      "id": "f1c2cb1f-14d8-47a1-b9a9-089ae0509b34",
+      "username": "alpha",
+      "email": "fithub@gmail.com",
+      "password": "$2a$10$cu83OGvnVn5e1pHOIMLkD.s4NX5xUf5p1inHfO7A03mFNym4E3BYy",
+      "createdAt": "2026-06-24T18:08:56.013Z",
+      "profile": {
+        "age": "",
+        "height": "",
+        "weight": "",
+        "goal": "loss",
+        "gender": "male"
+      },
+      "fitnessData": {
+        "streak": 0,
+        "bestStreak": 0,
+        "lastActive": null,
+        "caloriesTarget": 2000,
+        "proteinTarget": 150,
+        "waterTarget": 8,
+        "waterToday": 0,
+        "waterDate": null,
+        "goals": [],
+        "notes": [],
+        "progress": [],
+        "achievements": []
+      }
+    },
+    {
+      "id": "06d36667-5109-455e-911a-11b657800a65",
+      "username": "mohit",
+      "email": "rcyril555@gmail.com",
+      "password": "$2a$10$NACgVb90Js.qIKUlZr7F9uPJlEmHlMnzZ2yj.lXDFIhh3c.2J77yO",
+      "createdAt": "2026-06-24T20:19:07.259Z",
+      "profile": {
+        "age": "",
+        "height": "",
+        "weight": "",
+        "goal": "loss",
+        "gender": "male"
+      },
+      "fitnessData": {
+        "streak": 0,
+        "bestStreak": 0,
+        "lastActive": null,
+        "caloriesTarget": 2000,
+        "proteinTarget": 150,
+        "waterTarget": 8,
+        "waterToday": 0,
+        "waterDate": null,
+        "goals": [],
+        "notes": [],
+        "progress": [],
+        "achievements": []
+      }
+    }
+  ]
+}

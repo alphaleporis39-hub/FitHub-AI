@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitHub AI – Smart Fitness Planner</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <meta name="description" content="FitHub AI helps users create AI workout plans, diet plans, calorie tracking, water tracking and fitness goals.">
+
+<meta name="keywords" content="fitness planner, workout planner, diet planner, calorie calculator, AI fitness app, gym planner">
+
+<meta name="author" content="Mohit Chaudhary">
+
+<meta property="og:title" content="FitHub AI">
+<meta property="og:description" content="Smart AI Fitness Companion">
+<meta property="og:type" content="website">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="shortcut icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="FITHUB" />
+<link rel="manifest" href="/site.webmanifest" />
+</head>
+<body>
+<button class="mobile-menu-btn"
+ onclick="toggleSidebar()">
+☰
+</button>
+<!-- ═══════════════════════ AUTH OVERLAY ═══════════════════════ -->
+<div id="authOverlay" class="auth-overlay">
+  <div class="auth-container">
+    <div class="auth-brand">
+      <div class="brand-logo"><i class="fas fa-dumbbell"></i></div>
+      <h1>FitHub <span>AI</span></h1>
+      <p>Your Smart Fitness Companion</p>
+    </div>
+
+
+    <!-- Login -->
+    <div id="loginForm" class="auth-form active">
+      <h2>Welcome Back 👋</h2>
+      <p class="auth-sub">Sign in to continue your fitness journey</p>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password"
+               onkeypress="if(event.key==='Enter')handleLogin()"/>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="rememberMe" checked/>
+        <label for="rememberMe">Remember me</label>
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">
+        <i class="fas fa-sign-in-alt"></i> Sign In
+      </button>
+      <p class="auth-switch">No account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+      <div id="loginError" class="auth-error"></div>
+    </div>
+
+    <!-- Signup -->
+    <div id="signupForm" class="auth-form">
+      <h2>Create Account 🚀</h2>
+      <p class="auth-sub">Start your fitness transformation today</p>
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Username</label>
+        <input type="text" id="signupUsername" placeholder="Choose a username"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-envelope"></i> Email</label>
+        <input type="email" id="signupEmail" placeholder="Enter your email"/>
+      </div>
+      <div class="form-group">
+        <label><i class="fas fa-lock"></i> Password</label>
+        <input type="password" id="signupPassword" placeholder="Create a password"
+               onkeypress="if(event.key==='Enter')handleSignup()"/>
+      </div>
+      <button class="btn-primary" onclick="handleSignup()">
+        <i class="fas fa-user-plus"></i> Create Account
+      </button>
+      <p class="auth-switch">Have an account? <a href="#" onclick="showLogin()">Sign In</a></p>
+      <div id="signupError" class="auth-error"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ MAIN APP ═══════════════════════ -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon"><i class="fas fa-dumbbell"></i></div>
+        <span class="brand-name">FitHub <span class="accent">AI</span></span>
+      </div>
+      <button class="sidebar-close" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">M</div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarUsername">User</span>
+        <span class="user-streak"><i class="fas fa-fire"></i> <span id="sidebarStreak">0</span> day streak</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="#" class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <i class="fas fa-th-large"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="planner" onclick="navigate('planner')">
+        <i class="fas fa-brain"></i><span>AI Fitness Planner</span>
+      </a>
+      <a href="#" class="nav-item" data-page="diet" onclick="navigate('diet')">
+        <i class="fas fa-utensils"></i><span>AI Diet Planner</span>
+      </a>
+      <a href="#" class="nav-item" data-page="workout" onclick="navigate('workout')">
+        <i class="fas fa-running"></i><span>AI Workout Planner</span>
+      </a>
+
+      <div class="nav-section-label">Tools</div>
+      <a href="#" class="nav-item" data-page="library" onclick="navigate('library')">
+        <i class="fas fa-book-open"></i><span>Exercise Library</span>
+      </a>
+      <a href="#" class="nav-item" data-page="calories" onclick="navigate('calories')">
+        <i class="fas fa-fire-alt"></i><span>Calorie Calculator</span>
+      </a>
+      <a href="#" class="nav-item" data-page="water" onclick="navigate('water')">
+        <i class="fas fa-tint"></i><span>Water Tracker</span>
+      </a>
+      <a href="#" class="nav-item" data-page="goals" onclick="navigate('goals')">
+        <i class="fas fa-bullseye"></i><span>Daily Goals</span>
+      </a>
+      <a href="#" class="nav-item" data-page="calculators" onclick="navigate('calculators')">
+        <i class="fas fa-calculator"></i><span>Calculators</span>
+      </a>
+
+      <div class="nav-section-label">Progress</div>
+      <a href="#" class="nav-item" data-page="streak" onclick="navigate('streak')">
+        <i class="fas fa-fire"></i><span>Streak System</span>
+      </a>
+      <a href="#" class="nav-item" data-page="progress" onclick="navigate('progress')">
+        <i class="fas fa-chart-line"></i><span>Progress Tracker</span>
+      </a>
+      <a href="#" class="nav-item" data-page="notes" onclick="navigate('notes')">
+        <i class="fas fa-sticky-note"></i><span>Fitness Notes</span>
+      </a>
+      <a href="#" class="nav-item" data-page="report" onclick="navigate('report')">
+        <i class="fas fa-file-alt"></i><span>Weekly Report</span>
+      </a>
+
+      <div class="nav-section-label">AI & More</div>
+      <a href="#" class="nav-item" data-page="chatbot" onclick="navigate('chatbot')">
+        <i class="fas fa-robot"></i><span>FitHub Coach</span>
+        <span class="nav-badge">AI</span>
+      </a>
+      <a href="#" class="nav-item" data-page="quotes" onclick="navigate('quotes')">
+        <i class="fas fa-quote-left"></i><span>Fitness Quotes</span>
+      </a>
+      <a href="#" class="nav-item" data-page="achievements" onclick="navigate('achievements')">
+        <i class="fas fa-trophy"></i><span>Achievements</span>
+      </a>
+
+      <div class="nav-section-label">Account</div>
+      <a href="#" class="nav-item" data-page="profile" onclick="navigate('profile')">
+        <i class="fas fa-user-circle"></i><span>Profile</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings" onclick="navigate('settings')">
+        <i class="fas fa-cog"></i><span>Settings</span>
+      </a>
+      <a href="#" class="nav-item" data-page="about" onclick="navigate('about')">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </a>
+      <a href="#" class="nav-item logout-item" onclick="handleLogout()">
+        <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+  <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <header class="topbar">
+      <button class="menu-btn" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="toggleNotifPanel()" title="Notifications">
+          <i class="fas fa-bell"></i><span class="notif-dot"></span>
+        </button>
+        <div class="topbar-avatar" id="topbarAvatar" onclick="navigate('profile')">M</div>
+      </div>
+    </header>
+
+    <!-- Notification Panel -->
+    <div id="notifPanel" class="notif-panel hidden">
+      <div class="notif-header">
+        <h3>Notifications</h3>
+        <button onclick="toggleNotifPanel()"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </div>
+
+    <div class="pages-container">
+
+      <!-- ── DASHBOARD ── -->
+      <section id="page-dashboard" class="page active">
+        <div class="page-header">
+          <h2 id="welcomeMsg">Welcome back! 👋</h2>
+          <p class="page-sub">Here's your fitness overview for today</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card glass" onclick="navigate('streak')">
+            <div class="stat-icon fire"><i class="fas fa-fire"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dashStreak">0</span>
+              <span class="stat-label">Day Streak</span>
+            </div>
+          </div>
+          <div class="stat-card glass" onclick="navigate('planner')">
+            <div class="stat-icon calories"><i class="fas fa-bolt"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dashCalories">2000</span>
+              <span class="stat-label">Daily Calories</span>
+            </div>
+          </div>
+          <div class="stat-card glass" onclick="navigate('planner')">
+            <div class="stat-icon protein"><i class="fas fa-egg"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dashProtein">150g</span>
+              <span class="stat-label">Protein Target</span>
+            </div>
+          </div>
+          <div class="stat-card glass" onclick="navigate('water')">
+            <div class="stat-icon water"><i class="fas fa-tint"></i></div>
+            <div class="stat-info">
+              <span class="stat-value" id="dashWater">0/8</span>
+              <span class="stat-label">Water Glasses</span>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-grid">
+          <div class="dash-card glass">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-bullseye"></i> Today's Goals</h3>
+              <a href="#" onclick="navigate('goals')">View All</a>
+            </div>
+            <div id="dashGoals" class="dash-goals-list">
+              <p style="color:var(--text-muted);font-size:13px">No goals yet. <a href="#" onclick="navigate('goals')" style="color:var(--accent)">Add one!</a></p>
+            </div>
+          </div>
+          <div class="dash-card glass">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-tint"></i> Water Intake</h3>
+              <span id="dashWaterCount">0 / 8 glasses</span>
+            </div>
+            <div class="water-progress-wrap">
+              <div class="water-progress-bar">
+                <div class="water-progress-fill" id="dashWaterBar" style="width:0%"></div>
+              </div>
+              <button class="btn-sm" onclick="quickAddWater()"><i class="fas fa-plus"></i> Add Glass</button>
+            </div>
+          </div>
+          <div class="dash-card glass">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-trophy"></i> Achievements</h3>
+              <a href="#" onclick="navigate('achievements')">View All</a>
+            </div>
+            <div id="dashAchievements" class="dash-achievements"></div>
+          </div>
+          <div class="dash-card glass">
+            <div class="dash-card-header">
+              <h3><i class="fas fa-quote-left"></i> Daily Motivation</h3>
+            </div>
+            <div id="dashQuote" class="dash-quote"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── AI FITNESS PLANNER ── -->
+      <section id="page-planner" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-brain"></i> AI Fitness Planner</h2>
+          <p class="page-sub">Get your personalized fitness plan</p>
+        </div>
+        <div class="planner-layout">
+          <div class="planner-form glass">
+            <h3>Your Details</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Age</label><input type="number" id="plannerAge" placeholder="25" min="10" max="100"/></div>
+              <div class="form-group"><label>Gender</label><select id="plannerGender"><option value="male">Male</option><option value="female">Female</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Height (cm)</label><input type="number" id="plannerHeight" placeholder="175"/></div>
+              <div class="form-group"><label>Weight (kg)</label><input type="number" id="plannerWeight" placeholder="70"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Target Weight (kg)</label><input type="number" id="plannerTarget" placeholder="65"/></div>
+              <div class="form-group">
+                <label>Activity Level</label>
+                <select id="plannerActivity">
+                  <option value="1.2">Sedentary</option>
+                  <option value="1.375">Light (1-3 days/wk)</option>
+                  <option value="1.55">Moderate (3-5 days/wk)</option>
+                  <option value="1.725">Active (6-7 days/wk)</option>
+                  <option value="1.9">Very Active</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Goal</label>
+              <div class="goal-options">
+                <label class="goal-option"><input type="radio" name="plannerGoal" value="loss" checked/><span><i class="fas fa-arrow-down"></i> Weight Loss</span></label>
+                <label class="goal-option"><input type="radio" name="plannerGoal" value="gain"/><span><i class="fas fa-dumbbell"></i> Muscle Gain</span></label>
+                <label class="goal-option"><input type="radio" name="plannerGoal" value="maintain"/><span><i class="fas fa-balance-scale"></i> Maintain</span></label>
+              </div>
+            </div>
+            <button class="btn-primary" onclick="generateFitnessPlan()"><i class="fas fa-magic"></i> Generate My Plan</button>
+          </div>
+          <div id="plannerResults" class="planner-results hidden">
+            <div class="results-header"><h3><i class="fas fa-chart-pie"></i> Your Personalized Plan</h3></div>
+            <div class="macro-grid">
+              <div class="macro-card glass"><div class="macro-icon calories"><i class="fas fa-fire"></i></div><div class="macro-value" id="resCal">0</div><div class="macro-label">Daily Calories</div></div>
+              <div class="macro-card glass"><div class="macro-icon protein"><i class="fas fa-egg"></i></div><div class="macro-value" id="resPro">0g</div><div class="macro-label">Protein</div></div>
+              <div class="macro-card glass"><div class="macro-icon carbs"><i class="fas fa-bread-slice"></i></div><div class="macro-value" id="resCarb">0g</div><div class="macro-label">Carbs</div></div>
+              <div class="macro-card glass"><div class="macro-icon fats"><i class="fas fa-oil-can"></i></div><div class="macro-value" id="resFat">0g</div><div class="macro-label">Fats</div></div>
+              <div class="macro-card glass"><div class="macro-icon water"><i class="fas fa-tint"></i></div><div class="macro-value" id="resWater">0L</div><div class="macro-label">Water</div></div>
+              <div class="macro-card glass"><div class="macro-icon target"><i class="fas fa-bullseye"></i></div><div class="macro-value" id="resWeekly">0 kg</div><div class="macro-label">Weekly Target</div></div>
+            </div>
+            <div class="plan-summary glass" id="planSummary"></div>
+            <button class="btn-secondary" onclick="savePlanToProfile()"><i class="fas fa-save"></i> Save to Profile</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── AI DIET PLANNER ── -->
+      <section id="page-diet" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-utensils"></i> AI Diet Planner</h2>
+          <p class="page-sub">Complete personalized meal plans</p>
+        </div>
+        <div class="diet-controls glass">
+          <div class="diet-type-selector">
+            <button class="diet-btn active" id="vegBtn" onclick="selectDiet('veg')"><i class="fas fa-leaf"></i> Vegetarian</button>
+            <button class="diet-btn" id="nonvegBtn" onclick="selectDiet('nonveg')"><i class="fas fa-drumstick-bite"></i> Non-Vegetarian</button>
+          </div>
+          <div class="diet-calories-input">
+            <label>Target Calories</label>
+            <input type="number" id="dietCalories" placeholder="2000" value="2000"/>
+          </div>
+          <button class="btn-primary" onclick="generateDietPlan()"><i class="fas fa-magic"></i> Generate Diet Plan</button>
+        </div>
+        <div id="dietPlanResult" class="diet-plan-grid"></div>
+      </section>
+
+      <!-- ── AI WORKOUT PLANNER ── -->
+      <section id="page-workout" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-running"></i> AI Workout Planner</h2>
+          <p class="page-sub">Personalized workout plans for your goals</p>
+        </div>
+        <div class="workout-controls glass">
+          <div class="workout-type-row">
+            <div class="form-group">
+              <label>Type</label>
+              <div class="toggle-group">
+                <button class="toggle-btn active" id="gymBtn" onclick="selectWorkoutType('gym')"><i class="fas fa-dumbbell"></i> Gym</button>
+                <button class="toggle-btn" id="homeBtn" onclick="selectWorkoutType('home')"><i class="fas fa-home"></i> Home</button>
+              </div>
+            </div>
+            <div class="form-group" id="gymPlanGroup">
+              <label>Gym Plan</label>
+              <select id="gymPlan">
+                <option value="ppl">Push Pull Legs</option>
+                <option value="bro">Bro Split</option>
+                <option value="ul">Upper Lower</option>
+              </select>
+            </div>
+            <div class="form-group hidden" id="homeLevelGroup">
+              <label>Level</label>
+              <select id="homeLevel">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Goal</label>
+              <select id="workoutGoal">
+                <option value="loss">Weight Loss</option>
+                <option value="gain">Muscle Gain</option>
+                <option value="maintain">Maintain</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="generateWorkoutPlan()"><i class="fas fa-magic"></i> Generate Workout Plan</button>
+        </div>
+        <div id="workoutPlanResult" class="workout-plan-result"></div>
+      </section>
+
+      <!-- ── EXERCISE LIBRARY ── -->
+      <section id="page-library" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-book-open"></i> Exercise Library</h2>
+          <p class="page-sub">Browse exercises by muscle group</p>
+        </div>
+        <div class="library-controls glass">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="exerciseSearch" placeholder="Search exercises..." oninput="filterExercises()"/>
+          </div>
+          <div class="category-filters" id="categoryFilters"></div>
+        </div>
+        <div id="exerciseGrid" class="exercise-grid"></div>
+      </section>
+
+      <!-- ── CALORIE CALCULATOR ── -->
+      <section id="page-calories" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-fire-alt"></i> Calorie Burn Calculator</h2>
+          <p class="page-sub">Calculate calories burned during activities</p>
+        </div>
+        <div class="calc-layout">
+          <div class="calc-form glass">
+            <div class="activity-selector">
+              <label>Select Activity</label>
+              <div class="activity-grid" id="activityGrid"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Weight (kg)</label><input type="number" id="burnWeight" placeholder="70"/></div>
+              <div class="form-group"><label>Duration (min)</label><input type="number" id="burnDuration" placeholder="30"/></div>
+            </div>
+            <button class="btn-primary" onclick="calculateBurn()"><i class="fas fa-calculator"></i> Calculate</button>
+          </div>
+          <div id="burnResult" class="burn-result glass hidden">
+            <div class="burn-icon"><i class="fas fa-fire"></i></div>
+            <div class="burn-value" id="burnCalories">0</div>
+            <div class="burn-label">Calories Burned</div>
+            <div class="burn-details" id="burnDetails"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── WATER TRACKER ── -->
+      <section id="page-water" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-tint"></i> Water Tracker</h2>
+          <p class="page-sub">Stay hydrated throughout the day</p>
+        </div>
+        <div class="water-layout">
+          <div class="water-main glass">
+            <div class="water-circle-wrap">
+              <div class="water-circle">
+                <div class="water-fill" id="waterFill" style="height:0%"></div>
+                <div class="water-text">
+                  <span class="water-count" id="waterCount">0</span>
+                  <span class="water-unit">/ <span id="waterGoalDisplay">8</span> glasses</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-progress">
+              <div class="water-bar"><div class="water-bar-fill" id="waterBarFill" style="width:0%"></div></div>
+              <span id="waterPercent">0%</span>
+            </div>
+            <div class="water-actions">
+              <button class="btn-primary" onclick="addWater()"><i class="fas fa-plus"></i> Add Glass</button>
+              <button class="btn-secondary" onclick="removeWater()"><i class="fas fa-minus"></i> Remove</button>
+              <button class="btn-outline" onclick="resetWater()"><i class="fas fa-redo"></i> Reset</button>
+            </div>
+          </div>
+          <div class="water-side">
+            <div class="water-goal-card glass">
+              <h3>Daily Goal</h3>
+              <div class="form-group">
+                <label>Set Goal (glasses)</label>
+                <input type="number" id="waterGoalInput" value="8" min="1" max="20" onchange="updateWaterGoal()"/>
+              </div>
+            </div>
+            <div class="water-glasses glass">
+              <h3>Glasses</h3>
+              <div class="glasses-grid" id="glassesGrid"></div>
+            </div>
+            <div class="water-tips glass">
+              <h3><i class="fas fa-lightbulb"></i> Hydration Tips</h3>
+              <ul>
+                <li>Drink a glass of water when you wake up</li>
+                <li>Carry a water bottle everywhere</li>
+                <li>Drink before, during, and after exercise</li>
+                <li>Eat water-rich foods like fruits and vegetables</li>
+                <li>Set reminders every 2 hours</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── DAILY GOALS ── -->
+      <section id="page-goals" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-bullseye"></i> Daily Goals</h2>
+          <p class="page-sub">Set and track your daily fitness goals</p>
+        </div>
+        <div class="goals-layout">
+          <div class="goals-add glass">
+            <h3>Add New Goal</h3>
+            <div class="form-group">
+              <label>Goal Description</label>
+              <input type="text" id="newGoalText" placeholder="e.g. Drink 4L Water..."
+                     onkeypress="if(event.key==='Enter')addGoal()"/>
+            </div>
+            <div class="quick-goals">
+              <span class="quick-label">Quick Add:</span>
+              <button class="quick-btn" onclick="quickGoal('Drink 4L Water')">Drink 4L Water</button>
+              <button class="quick-btn" onclick="quickGoal('Complete Workout')">Complete Workout</button>
+              <button class="quick-btn" onclick="quickGoal('Eat 120g Protein')">Eat 120g Protein</button>
+              <button class="quick-btn" onclick="quickGoal('Sleep 8 Hours')">Sleep 8 Hours</button>
+              <button class="quick-btn" onclick="quickGoal('10,000 Steps')">10,000 Steps</button>
+            </div>
+            <button class="btn-primary" onclick="addGoal()"><i class="fas fa-plus"></i> Add Goal</button>
+          </div>
+          <div class="goals-list-wrap">
+            <div class="goals-stats glass">
+              <div class="goal-stat"><span class="goal-stat-val" id="totalGoals">0</span><span class="goal-stat-label">Total</span></div>
+              <div class="goal-stat"><span class="goal-stat-val" id="completedGoals">0</span><span class="goal-stat-label">Completed</span></div>
+              <div class="goal-stat"><span class="goal-stat-val" id="pendingGoals">0</span><span class="goal-stat-label">Pending</span></div>
+            </div>
+            <div id="goalsList" class="goals-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CALCULATORS ── -->
+      <section id="page-calculators" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-calculator"></i> Fitness Calculators</h2>
+          <p class="page-sub">BMI, Body Fat, Ideal Weight & Macro Calculator</p>
+        </div>
+        <div class="calc-tabs">
+          <button class="calc-tab active" onclick="showCalcTab('bmi',this)">BMI</button>
+          <button class="calc-tab" onclick="showCalcTab('bodyfat',this)">Body Fat</button>
+          <button class="calc-tab" onclick="showCalcTab('idealweight',this)">Ideal Weight</button>
+          <button class="calc-tab" onclick="showCalcTab('macro',this)">Macro</button>
+        </div>
+        <div id="calc-bmi" class="calc-panel glass active">
+          <h3>BMI Calculator</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Height (cm)</label><input type="number" id="bmiHeight" placeholder="175"/></div>
+            <div class="form-group"><label>Weight (kg)</label><input type="number" id="bmiWeight" placeholder="70"/></div>
+          </div>
+          <button class="btn-primary" onclick="calcBMI()"><i class="fas fa-calculator"></i> Calculate BMI</button>
+          <div id="bmiResult" class="calc-result hidden"></div>
+        </div>
+        <div id="calc-bodyfat" class="calc-panel glass">
+          <h3>Body Fat Calculator</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Gender</label><select id="bfGender" onchange="toggleHip()"><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div class="form-group"><label>Age</label><input type="number" id="bfAge" placeholder="25"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Height (cm)</label><input type="number" id="bfHeight" placeholder="175"/></div>
+            <div class="form-group"><label>Waist (cm)</label><input type="number" id="bfWaist" placeholder="85"/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Neck (cm)</label><input type="number" id="bfNeck" placeholder="38"/></div>
+            <div class="form-group" id="bfHipGroup" style="display:none"><label>Hip (cm)</label><input type="number" id="bfHip" placeholder="95"/></div>
+          </div>
+          <button class="btn-primary" onclick="calcBodyFat()"><i class="fas fa-calculator"></i> Calculate Body Fat</button>
+          <div id="bfResult" class="calc-result hidden"></div>
+        </div>
+        <div id="calc-idealweight" class="calc-panel glass">
+          <h3>Ideal Weight Calculator</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Gender</label><select id="iwGender"><option value="male">Male</option><option value="female">Female</option></select></div>
+            <div class="form-group"><label>Height (cm)</label><input type="number" id="iwHeight" placeholder="175"/></div>
+          </div>
+          <button class="btn-primary" onclick="calcIdealWeight()"><i class="fas fa-calculator"></i> Calculate</button>
+          <div id="iwResult" class="calc-result hidden"></div>
+        </div>
+        <div id="calc-macro" class="calc-panel glass">
+          <h3>Macro Calculator</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Daily Calories</label><input type="number" id="macroCalories" placeholder="2000"/></div>
+            <div class="form-group"><label>Goal</label><select id="macroGoal"><option value="loss">Weight Loss</option><option value="gain">Muscle Gain</option><option value="maintain">Maintain</option></select></div>
+          </div>
+          <button class="btn-primary" onclick="calcMacro()"><i class="fas fa-calculator"></i> Calculate Macros</button>
+          <div id="macroResult" class="calc-result hidden"></div>
+        </div>
+      </section>
+
+      <!-- ── STREAK ── -->
+      <section id="page-streak" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-fire"></i> Streak System</h2>
+          <p class="page-sub">Keep your momentum going!</p>
+        </div>
+        <div class="streak-layout">
+          <div class="streak-main glass">
+            <div class="streak-fire">🔥</div>
+            <div class="streak-number" id="streakCurrent">0</div>
+            <div class="streak-label">Day Streak</div>
+            <div class="streak-message" id="streakMessage">Start your streak today!</div>
+          </div>
+          <div class="streak-stats-grid">
+            <div class="streak-stat glass"><i class="fas fa-trophy"></i><span class="streak-stat-val" id="streakBest">0</span><span class="streak-stat-label">Best Streak</span></div>
+            <div class="streak-stat glass"><i class="fas fa-calendar-check"></i><span class="streak-stat-val" id="streakWeekly">0/7</span><span class="streak-stat-label">Weekly Consistency</span></div>
+            <div class="streak-stat glass"><i class="fas fa-star"></i><span class="streak-stat-val" id="streakTotal">0</span><span class="streak-stat-label">Total Active Days</span></div>
+          </div>
+          <div class="streak-calendar glass">
+            <h3>This Week</h3>
+            <div class="week-grid" id="weekGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── PROGRESS TRACKER ── -->
+      <section id="page-progress" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-chart-line"></i> Progress Tracker</h2>
+          <p class="page-sub">Track your fitness journey over time</p>
+        </div>
+        <div class="progress-layout">
+          <div class="progress-add glass">
+            <h3>Log Today's Progress</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Weight (kg)</label><input type="number" id="progWeight" placeholder="70"/></div>
+              <div class="form-group"><label>Calories Eaten</label><input type="number" id="progCalories" placeholder="2000"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Water (glasses)</label><input type="number" id="progWater" placeholder="8"/></div>
+              <div class="form-group"><label>Workout Done?</label><select id="progWorkout"><option value="yes">Yes ✅</option><option value="no">No ❌</option></select></div>
+            </div>
+            <button class="btn-primary" onclick="logProgress()"><i class="fas fa-save"></i> Log Progress</button>
+          </div>
+          <div class="progress-charts">
+            <div class="chart-card glass"><h3>Weight Progress</h3><canvas id="weightChart"></canvas></div>
+            <div class="chart-card glass"><h3>Calorie Tracking</h3><canvas id="calorieChart"></canvas></div>
+          </div>
+          <div class="progress-history glass">
+            <h3>History</h3>
+            <div id="progressHistory" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── FITNESS NOTES ── -->
+      <section id="page-notes" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-sticky-note"></i> Fitness Notes</h2>
+          <p class="page-sub">Save workout notes, diet observations, and more</p>
+        </div>
+        <div class="notes-layout">
+          <div class="notes-add glass">
+            <h3>New Note</h3>
+            <div class="form-group"><label>Title</label><input type="text" id="noteTitle" placeholder="Note title..."/></div>
+            <div class="form-group"><label>Type</label><select id="noteType"><option value="workout">Workout Note</option><option value="diet">Diet Note</option><option value="personal">Personal Observation</option></select></div>
+            <div class="form-group"><label>Content</label><textarea id="noteContent" placeholder="Write your note here..." rows="5"></textarea></div>
+            <button class="btn-primary" onclick="addNote()"><i class="fas fa-save"></i> Save Note</button>
+          </div>
+          <div class="notes-list-wrap">
+            <div class="notes-filter">
+              <button class="filter-btn active" onclick="filterNotes('all',this)">All</button>
+              <button class="filter-btn" onclick="filterNotes('workout',this)">Workout</button>
+              <button class="filter-btn" onclick="filterNotes('diet',this)">Diet</button>
+              <button class="filter-btn" onclick="filterNotes('personal',this)">Personal</button>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── WEEKLY REPORT ── -->
+      <section id="page-report" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-file-alt"></i> Weekly Fitness Report</h2>
+          <p class="page-sub">Your performance summary for this week</p>
+        </div>
+        <div id="weeklyReport" class="weekly-report"></div>
+      </section>
+
+      <!-- ── CHATBOT ── -->
+      <section id="page-chatbot" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-robot"></i> FitHub Coach</h2>
+          <p class="page-sub">Your AI-powered fitness assistant</p>
+        </div>
+        <div class="chatbot-layout">
+          <div class="chatbot-container glass">
+            <div class="chatbot-header">
+              <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+              <div class="bot-info">
+                <span class="bot-name">FitHub Coach</span>
+                <span class="bot-status"><span class="status-dot"></span> Online</span>
+              </div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-msg bot">
+                <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-bubble">
+                  <p>Hey! I'm FitHub Coach, your AI fitness assistant! 💪</p>
+                  <p>Ask me anything about workouts, diet, calories, or motivation!</p>
+                </div>
+              </div>
+            </div>
+            <div class="chat-suggestions" id="chatSuggestions">
+              <button onclick="sendSuggestion('How do I lose weight fast?')">How to lose weight?</button>
+              <button onclick="sendSuggestion('What should I eat for muscle gain?')">Muscle gain diet?</button>
+              <button onclick="sendSuggestion('Give me a beginner workout plan')">Beginner workout?</button>
+              <button onclick="sendSuggestion('Explain calorie deficit')">Calorie deficit?</button>
+              <button onclick="sendSuggestion('How much protein do I need?')">Protein needs?</button>
+            </div>
+            <div class="chat-input-wrap">
+              <input type="text" id="chatInput" placeholder="Ask FitHub Coach anything..."
+                     onkeypress="if(event.key==='Enter')sendChatMessage()"/>
+              <button class="chat-send" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── QUOTES ── -->
+      <section id="page-quotes" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-quote-left"></i> Fitness Quotes</h2>
+          <p class="page-sub">Daily motivation to keep you going</p>
+        </div>
+        <div class="quotes-featured glass" id="quotesFeatured"></div>
+        <div class="quotes-grid" id="quotesGrid"></div>
+      </section>
+
+      <!-- ── ACHIEVEMENTS ── -->
+      <section id="page-achievements" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-trophy"></i> Achievements</h2>
+          <p class="page-sub">Your fitness milestones and badges</p>
+        </div>
+        <div class="achievements-grid" id="achievementsGrid"></div>
+      </section>
+
+      <!-- ── PROFILE ── -->
+      <section id="page-profile" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-user-circle"></i> Profile</h2>
+          <p class="page-sub">Manage your personal information</p>
+        </div>
+        <div class="profile-layout">
+          <div class="profile-card glass">
+            <div class="profile-avatar" id="profileAvatar">M</div>
+            <div class="profile-name" id="profileName">User</div>
+            <div class="profile-email" id="profileEmail">user@email.com</div>
+            <div class="profile-stats">
+              <div class="p-stat"><span class="p-stat-val" id="profileStreak">0</span><span class="p-stat-label">Streak</span></div>
+              <div class="p-stat"><span class="p-stat-val" id="profileCal">2000</span><span class="p-stat-label">Cal Target</span></div>
+              <div class="p-stat"><span class="p-stat-val" id="profilePro">150g</span><span class="p-stat-label">Protein</span></div>
+            </div>
+          </div>
+          <div class="profile-edit glass">
+            <h3>Edit Profile</h3>
+            <div class="form-row">
+              <div class="form-group"><label>Username</label><input type="text" id="editUsername"/></div>
+              <div class="form-group"><label>Age</label><input type="number" id="editAge"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Height (cm)</label><input type="number" id="editHeight"/></div>
+              <div class="form-group"><label>Weight (kg)</label><input type="number" id="editWeight"/></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Gender</label><select id="editGender"><option value="male">Male</option><option value="female">Female</option></select></div>
+              <div class="form-group"><label>Goal</label><select id="editGoal"><option value="loss">Weight Loss</option><option value="gain">Muscle Gain</option><option value="maintain">Maintain</option></select></div>
+            </div>
+            <button class="btn-primary" onclick="saveProfile()"><i class="fas fa-save"></i> Save Profile</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SETTINGS ── -->
+      <section id="page-settings" class="page">
+        <div class="page-header">
+          <h2><i class="fas fa-cog"></i> Settings</h2>
+          <p class="page-sub">Customize your FitHub AI experience</p>
+        </div>
+        <div class="settings-grid">
+          <div class="setting-card glass">
+            <div class="setting-icon"><i class="fas fa-moon"></i></div>
+            <div class="setting-info"><h3>Dark Mode</h3><p>Toggle between dark and light theme</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="darkModeToggle" checked onchange="toggleTheme()"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-card glass">
+            <div class="setting-icon"><i class="fas fa-bell"></i></div>
+            <div class="setting-info"><h3>Notifications</h3><p>Enable fitness reminders</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="notifToggle" checked onchange="toggleNotifications()"/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-card glass">
+            <div class="setting-icon"><i class="fas fa-tint"></i></div>
+            <div class="setting-info"><h3>Water Reminders</h3><p>Reminded to drink water every 2 hours</p></div>
+            <label class="toggle-switch"><input type="checkbox" id="waterReminderToggle" checked/><span class="toggle-slider"></span></label>
+          </div>
+          <div class="setting-card glass">
+            <div class="setting-icon danger"><i class="fas fa-trash-alt"></i></div>
+            <div class="setting-info"><h3>Reset All Data</h3><p>Clear all your fitness data and start fresh</p></div>
+            <button class="btn-danger" onclick="confirmReset()">Reset</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ABOUT ── -->
+      <section id="page-about" class="page">
+        <div class="about-hero glass">
+          <div class="about-logo"><i class="fas fa-dumbbell"></i></div>
+          <h1>FitHub <span class="accent">AI</span></h1>
+          <p class="about-tagline">Smart AI-Powered Fitness Planner</p>
+        </div>
+        <div class="about-content">
+          <div class="about-card glass">
+            <h3><i class="fas fa-info-circle"></i> About FitHub AI</h3>
+            <p>FitHub AI is a smart AI-powered fitness planner designed to help users achieve their fitness goals through personalized workout plans, diet plans, calorie tracking, water tracking, streak systems, progress analytics, and AI coaching.</p>
+          </div>
+          <div class="about-features-grid">
+            <div class="about-feature glass"><i class="fas fa-brain"></i><h4>AI Planning</h4><p>Personalized fitness & diet plans</p></div>
+            <div class="about-feature glass"><i class="fas fa-chart-line"></i><h4>Progress Tracking</h4><p>Monitor your fitness journey</p></div>
+            <div class="about-feature glass"><i class="fas fa-robot"></i><h4>AI Coach</h4><p>24/7 fitness assistant</p></div>
+            <div class="about-feature glass"><i class="fas fa-fire"></i><h4>Streak System</h4><p>Stay motivated every day</p></div>
+            <div class="about-feature glass"><i class="fas fa-utensils"></i><h4>Diet Plans</h4><p>Veg & Non-veg meal plans</p></div>
+            <div class="about-feature glass"><i class="fas fa-trophy"></i><h4>Achievements</h4><p>Earn badges for milestones</p></div>
+          </div>
+          <div class="about-creator glass">
+            <div class="creator-avatar">MC</div>
+            <div class="creator-info">
+              <h3>Created By</h3>
+              <h2>Mohit Chaudhary</h2>
+              <p>Passionate about fitness technology and helping people achieve their health goals through smart AI solutions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /pages-container -->
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer class="app-footer">Made with <span class="heart">❤</span> by Mohit Chaudhary</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
